@@ -1,3 +1,16 @@
+## 0.4.9.18 - UPCOMING 
+- NATIVE: Update tor to tor-0.4.9.18
+- NATIVE: Update zstd to v1.6.0
+- NATIVE: Update Android Gradle Plugin to latest release
+- NATIVE: Fix regression with libevent + openssl 
+- ANDROID: Introduce GeoipUtils.kt, package now ships with geoip and geoip6 as R.raw Android resources
+- ANDROID: Update gradle wrapper to 9.9.3
+- ANDROID: Update to latest Android Gradle Plugin 
+- BUILD: Remove fork of bitmold/tor (formerly guardianproject/tor) Instead use canonical tor repo from torproject
+- BUILD: Apply GP patches we use onto our fork onto the vanilla tor git clone at build time 
+- BUILD: Builds were never proplery parallelized with nprocs, NDK compilation now builds much faster (8 times faster on my machine) 
+- MISC: Create .gitlab-ci.yml, Beginning migration off of Guardian Project's GitHub and to gitlab.torproject.org
+
 ## 0.4.9.17 - November 16, 2026
 - Exclude x86 ABI from default builds, we only use it when emulating API 24 devices
 - Update to gralde 9.9.1
