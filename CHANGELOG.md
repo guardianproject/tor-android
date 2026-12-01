@@ -10,6 +10,7 @@
 - BUILD: Apply GP patches we use onto our fork onto the vanilla tor git clone at build time 
 - BUILD: Builds were never proplery parallelized with nprocs, NDK compilation now builds much faster (8 times faster on my machine) 
 - MISC: Create .gitlab-ci.yml, Beginning migration off of Guardian Project's GitHub and to gitlab.torproject.org
+- MISC: Remove ancient AUTHORS file, which was from Orbot and from 13 years ago
 
 ## 0.4.9.17 - November 16, 2026
 - Exclude x86 ABI from default builds, we only use it when emulating API 24 devices
