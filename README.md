@@ -16,8 +16,6 @@ Currently, Tor Android is built with the following versions of `tor`, `libevent`
 
 Tor Android binaries are available on the [Guardian Project Maven Repository](https://github.com/guardianproject/gpmaven)
 
-As of late 2026, a Changelog for new releases is available in [`CHANGELOG.md`](https://github.com/guardianproject/tor-android/blob/master/CHANGELOG.md)
-
 Tor protects your privacy on the internet by hiding the connection between your Internet address and the services you use. We believe Tor  is reasonably secure, but please ensure you read the instructions and  configure it properly. Learn more at https://torproject.org/
 
 ## Using `tor-android` in your project
