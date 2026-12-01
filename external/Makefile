@@ -161,7 +161,7 @@ openssl-clean:
 #------------------------------------------------------------------------------#
 # libevent
 
-libevent/Makefile: libevent/Makefile.am libevent/configure.ac
+libevent/Makefile: libevent/Makefile.am libevent/configure.ac openssl-build-stamp
 	cd libevent && ./autogen.sh
 	cd libevent && ./configure \
 				LDFLAGS="-L../lib" \
@@ -169,7 +169,6 @@ libevent/Makefile: libevent/Makefile.am libevent/configure.ac
 				--host=$(ALTHOST) \
 				--disable-libevent-regress \
 				--disable-samples \
-				--disable-openssl \
 				--disable-shared \
 			        --prefix=/
 
