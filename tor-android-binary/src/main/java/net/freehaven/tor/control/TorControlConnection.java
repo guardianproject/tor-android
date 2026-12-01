@@ -334,6 +334,7 @@ public class TorControlConnection implements TorControlCommands {
      * This is necessary to handle asynchronous events and synchronous
      * responses that arrive independently over the same socket.
      */
+    @SuppressWarnings("UnusedReturnValue")
     public synchronized Thread launchThread(boolean daemon) {
     	ControlParseThread th = new ControlParseThread();
         if (daemon)

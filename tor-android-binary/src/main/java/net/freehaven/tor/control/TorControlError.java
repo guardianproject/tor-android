@@ -24,10 +24,12 @@ public class TorControlError extends IOException {
         this(-1, s);
     }
 
+    @SuppressWarnings("unused")
     public int getErrorType() {
         return errorType;
     }
 
+    @SuppressWarnings("unused")
     public String getErrorMsg() {
         try {
             if (errorType == -1)
