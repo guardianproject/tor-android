@@ -14,8 +14,8 @@ java {
     }
 }
 
-val versionCode : Int = 49171
-val versionName : String = "0.4.9.17.1"
+val versionCode : Int = 49180
+val versionName : String = "0.4.9.18"
 
 group = "info.guardianproject"
 

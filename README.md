@@ -8,7 +8,7 @@ Currently, Tor Android is built with the following versions of `tor`, `libevent`
 
 | Component |                                                                           Version |
 |:----------|----------------------------------------------------------------------------------:|
-| tor       |        [0.4.9.17](https://forum.torproject.org/t/security-release-0-4-9-17/22454) |
+| tor       |        [0.4.9.18](https://forum.torproject.org/t/security-release-0-4-9-17/22454) |
 | libevent  | [2.1.13](https://github.com/libevent/libevent/releases/tag/release-2.1.13-stable) |
 | OpenSSL   |          [3.5.10](https://github.com/openssl/openssl/releases/tag/openssl-3.5.10) |
 | zlib      |                           [1.4](https://github.com/madler/zlib/releases/tag/v1.4) |
@@ -36,7 +36,7 @@ allprojects {
 Then add the `tor-android` dependency to your project:
 ```kts
 dependencies {
-    implementation("info.guardianproject:tor-android:0.4.9.17.1")
+    implementation("info.guardianproject:tor-android:0.4.9.18")
 }
 
 ```

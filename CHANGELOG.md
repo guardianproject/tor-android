@@ -1,8 +1,9 @@
 ## 0.4.9.18 - UPCOMING 
-- NATIVE: Update tor to tor-0.4.9.18
-- NATIVE: Update zstd to v1.6.0
-- NATIVE: Update Android Gradle Plugin to latest release
-- NATIVE: Fix regression with libevent + openssl 
+- LIB: Update tor to tor-0.4.9.18
+- LIB: Update zstd to v1.6.0
+- LIB: Update openssl to 3.5.10
+- BUG: Fix regression with libevent + openssl 
+- ANDROID: Update Android Gradle Plugin to latest release
 - ANDROID: Introduce GeoipUtils.kt, package now ships with geoip and geoip6 as R.raw Android resources
 - ANDROID: Update gradle wrapper to 9.9.3
 - ANDROID: Update to latest Android Gradle Plugin 
