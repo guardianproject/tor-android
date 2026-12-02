@@ -10,15 +10,6 @@ DEBUG ?= 0
 
 export MAKEFLAGS += -j$(shell nproc)
 
-# Android now has 64-bit and 32-bit versions of the NDK for GNU/Linux.  We
-# assume that the build platform uses the appropriate version, otherwise the
-# user building this will have to manually set NDK_PROCESSOR.
-CPU := $(shell uname -m)
-ifeq ($(CPU),x86_64)
- NDK_PROCESSOR=x86_64
-else
- NDK_PROCESSOR=x86
-endif
 
 ifeq ($(APP_ABI), )
  $(error APP_ABI must be set to an NDK-supported ABI/arch for this to run!)
@@ -26,6 +17,7 @@ endif
 
 # matching NDK revisions are required for reproducible builds
 NDK_REVISION := $(shell sed -n 's,^Pkg.Revision *= *\([^ ]*\),\1,p' $(ANDROID_NDK_HOME)/source.properties)
+NDK_PROCESSOR := x86_64
 NDK_REQUIRED_REVISION := 30.0.16248370
 MIN_NDK_VERSION := 30
 NDK_PLATFORM_LEVEL := 24
@@ -98,13 +90,6 @@ INSTALL_DIR := $(EXTERNAL_ROOT)/lib/$(APP_ABI)
 	tor tor-clean
 
 all: test-setup PREBUILD_SHARED_LIBRARY
-
-test-setup:
-	test -x $(CC)
-	printf 'int main() {return 0;}\n' > .test.c
-	$(CC) $(CFLAGS) .test.c
-	rm -f .test.c a.out
-
 
 #------------------------------------------------------------------------------#
 # openssl
@@ -244,7 +229,6 @@ zstd-clean:
 # tor
 
 tor/Makefile: tor/configure.ac tor/Makefile.am openssl-build-stamp libevent-build-stamp zlib-build-stamp zstd-build-stamp
-
 	@which pkg-config || (echo "ERROR: pkg-config is required! apt-get install pkg-config"; exit 1)
 	cd tor && ./autogen.sh
 	cd tor && \
