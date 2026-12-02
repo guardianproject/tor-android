@@ -10,6 +10,7 @@
 - BUILD: Apply GP patches we use onto our fork onto the vanilla tor git clone at build time 
 - BUILD: Builds were never proplery parallelized with nprocs, NDK compilation now builds much faster (8 times faster on my machine) 
 - BUILD: Remove dependency on Guardian Project's jtorctl library, we now directly build with these java classes and apps using tor-android don't need this dependency
+- BUILD: just plain `make` when building while exporting `MAKEFLAGS`. Fixes GH Issue #202
 - MISC: Create .gitlab-ci.yml, Beginning migration off of Guardian Project's GitHub and to gitlab.torproject.org
 - MISC: Remove ancient AUTHORS file, which was from Orbot and from 13 years ago
 
