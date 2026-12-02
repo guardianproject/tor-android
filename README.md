@@ -60,7 +60,7 @@ SOCKSPort 0.0.0.0:9050
 SocksPolicy accept *:*
 ```
 
-Additionally, on AAndroid 17 and up, declaring `ACCESS_LOCAL_NETWORK` on its own is not enough to access devices on your LAN. You _also_ have to request the user's consent for the `ACCESS_LOCAL_NETWORKS` at runtime. More information on this new Android 17 requirement can be found [here...](https://developer.android.com/privacy-and-security/local-network-permission)
+Additionally, on Android 17 and up, declaring `ACCESS_LOCAL_NETWORK` on its own is not enough to access devices on your LAN. You _also_ have to request the user's consent for the `ACCESS_LOCAL_NETWORKS` at runtime. More information on this new Android 17 requirement can be found [here...](https://developer.android.com/privacy-and-security/local-network-permission)
 
 ## Minimum Requirements for apps using `tor-android`
 
