@@ -1,4 +1,4 @@
-## 0.4.9.18 - UPCOMING 
+## 0.4.9.18 - December 2, 2026
 - LIB: Update tor to tor-0.4.9.18
 - LIB: Update zstd to v1.6.0
 - LIB: Update openssl to 3.5.10
@@ -13,8 +13,11 @@
 - BUILD: Remove dependency on Guardian Project's jtorctl library, we now directly build with these java classes and apps using tor-android don't need this dependency
 - BUILD: just plain `make` when building while exporting `MAKEFLAGS`. Fixes GH Issue #202
 - BUILD: remove obsolete check for 32bit NDK in `external/Makefile`
+- BUILD: stop applying 2 Guardian Project commits onto tor. They modify `tor`'s `.gitlab-ci.yml` and cause merge conflicts on tor 0.4.9.18. These only made sense when GP had their own fork of `tor` on its GitLab
+- BUILD: stop applying 2 no-op Guaridan Project commits onto tor. These were ancient Android changes to `tor` that have long since been upstreamed. 
 - MISC: Create .gitlab-ci.yml, Beginning migration off of Guardian Project's GitHub and to gitlab.torproject.org
 - MISC: Remove ancient AUTHORS file, which was from Orbot and from 13 years ago
+- MISC: Create `external/guardian-tor-patches/README.md` giving historical context to the GP's forks of tor and explains why of the 20 patches only 16 are present.
 
 ## 0.4.9.17 - November 16, 2026
 - Exclude x86 ABI from default builds, we only use it when emulating API 24 devices
