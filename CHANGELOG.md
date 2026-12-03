@@ -1,3 +1,7 @@
+## UPCOMING
+- BUG: Fix use-after-free bug when when socket() or connect() fails in prepareFileDescriptor. Causes crashes on devices with MTE enabled (default on GrapheneOS on Pixel8+ https://github.com/guardianproject/tor-android/issues/204
+
+
 ## 0.4.9.18 - December 2, 2026
 - LIB: Update tor to tor-0.4.9.18
 - LIB: Update zstd to v1.6.0

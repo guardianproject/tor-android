@@ -1,0 +1,50 @@
+From f6628a72d398bb5d2e72d58f411bb01bfdc30faa Mon Sep 17 00:00:00 2001
+From: annette vincennie <dsnake@protonmail.com>
+Date: Thu, 3 Dec 2026 13:30:56 -0500
+Subject: [PATCH] Github #204, use-after free in prepareFileDescriptor error
+ path
+
+---
+ .../api/org_torproject_jni_TorService.c        | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/src/feature/api/org_torproject_jni_TorService.c b/src/feature/api/org_torproject_jni_TorService.c
+index 362eb5b3dd..c1b478aa45 100644
+--- a/src/feature/api/org_torproject_jni_TorService.c
++++ b/src/feature/api/org_torproject_jni_TorService.c
+@@ -289,19 +289,27 @@ Java_org_torproject_jni_TorService_prepareFileDescriptor
+   memset(&addr, 0, sizeof(addr));
+   addr.sun_family = AF_UNIX;
+   strncpy(addr.sun_path, filename, sizeof(addr.sun_path) - 1);
+-  (*env)->ReleaseStringUTFChars(env, arg, filename);
+ 
+-  jclass io_exception = (*env)->FindClass(env, "java/io/IOException");
+-  if (io_exception == NULL) {
+-    return NULL;
+-  }
+   if (fd < 0 || connect(fd, (struct sockaddr *) &addr, sizeof(addr)) == -1) {
+     char buf[1024];
+     snprintf(buf, 1023, "%s open: %s", filename, strerror(errno));
++    // GitHub use after free issue https://github.com/guardianproject/tor-android/issues/204
++    // we release this string after the call to snprintf
++    (*env)->ReleaseStringUTFChars(env, arg, filename);
+     (*env)->ThrowNew(env, io_exception, buf);
+     return NULL;
+   }
+ 
++  // GitHub use after free issue https://github.com/guardianproject/tor-android/issues/204
++  // free the filename string we allocated, it's not used anymore in this function
++  (*env)->ReleaseStringUTFChars(env, arg, filename);
++
++
++  jclass io_exception = (*env)->FindClass(env, "java/io/IOException");
++  if (io_exception == NULL) {
++    return NULL;
++  }
++
+   jclass file_descriptor = (*env)->FindClass(env, "java/io/FileDescriptor");
+   if (file_descriptor == NULL) {
+     return NULL;
+-- 
+2.47.3
+
