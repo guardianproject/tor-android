@@ -1,0 +1,32 @@
+From 40f89e24b5f9f323ad541f2bbebd0cd3160bf6da Mon Sep 17 00:00:00 2001
+From: annette vincennie <dsnake@protonmail.com>
+Date: Thu, 3 Dec 2026 14:13:53 -0500
+Subject: [PATCH] Fix issue with 204 patch
+
+---
+ src/feature/api/org_torproject_jni_TorService.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/feature/api/org_torproject_jni_TorService.c b/src/feature/api/org_torproject_jni_TorService.c
+index c1b478aa45..f6de2d1f45 100644
+--- a/src/feature/api/org_torproject_jni_TorService.c
++++ b/src/feature/api/org_torproject_jni_TorService.c
+@@ -289,6 +289,7 @@ Java_org_torproject_jni_TorService_prepareFileDescriptor
+   memset(&addr, 0, sizeof(addr));
+   addr.sun_family = AF_UNIX;
+   strncpy(addr.sun_path, filename, sizeof(addr.sun_path) - 1);
++  jclass io_exception = (*env)->FindClass(env, "java/io/IOException");
+ 
+   if (fd < 0 || connect(fd, (struct sockaddr *) &addr, sizeof(addr)) == -1) {
+     char buf[1024];
+@@ -305,7 +306,6 @@ Java_org_torproject_jni_TorService_prepareFileDescriptor
+   (*env)->ReleaseStringUTFChars(env, arg, filename);
+ 
+ 
+-  jclass io_exception = (*env)->FindClass(env, "java/io/IOException");
+   if (io_exception == NULL) {
+     return NULL;
+   }
+-- 
+2.47.3
+
