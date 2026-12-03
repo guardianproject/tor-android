@@ -1,8 +1,9 @@
-## UPCOMING
+## 0.4.9.18.1 - December 3, 2026
 - BUG: Fix use-after-free bug when when socket() or connect() fails in prepareFileDescriptor. Causes crashes on devices with MTE enabled (default on GrapheneOS on Pixel8+ https://github.com/guardianproject/tor-android/issues/204
 - MISC: Remove GP patch 0015-add-Guardian-Project-FUNDING.yml.patch - it was a funding file on Guardian Project's old Gitlab fork of tor
 - MISC: Remove GP patch 0016-disable-gitlab-ci-for-now-so-it-doesn-t-use-2000-min.patch - it just changed GitLab CI's settings on an old GP fork of tor 
 - MISC: Renumber GP patches to reflect the 6 that have been removed from tor-android
+- MISC: Added back gradle.properties changes so n8fr8 can make maven relesases while Guardian Project still is the canonical home of tor-android 
 
 ## 0.4.9.18 - December 2, 2026
 - LIB: Update tor to tor-0.4.9.18
