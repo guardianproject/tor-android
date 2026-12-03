@@ -14,3 +14,5 @@ By the time of `tor` 0.4.9.17, the Guardian Project applied 20 additional commit
 - `0015-add-Guardian-Project-FUNDING.yml.patch` - adds a sponsorship configuration for GP's old GitLab fork ot tor
 - `0016-disable-gitlab-ci-for-now-so-it-doesn-t-use-2000-min.patch` Disables the CI on GP's old GitLab fork of tor
 
+
+After adding patch `0021-Github-204-use-after-free-in-prepareFileDescriptor-e.patch`, the patch files were renumbered to reflect the missing patches.
