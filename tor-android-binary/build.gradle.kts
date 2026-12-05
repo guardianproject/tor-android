@@ -35,11 +35,16 @@ configure<LibraryExtension> {
 
         buildConfigField("int", "VERSION_CODE", versionCode.toString())
         buildConfigField("String", "VERSION_NAME", "\"${versionName}\"")
+
+        defaultConfig {
+            // This ensures the app using your library also keeps these packages
+            consumerProguardFiles("consumer-rules.pro")
+        }
     }
 
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

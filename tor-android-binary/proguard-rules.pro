@@ -1,0 +1,3 @@
+-keepattributes Exceptions
+-keep class org.torproject.jni.* { *; }
+-keep class net.freehaven.tor.control.* { *; }
