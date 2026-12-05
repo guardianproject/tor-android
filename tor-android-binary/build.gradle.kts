@@ -64,8 +64,17 @@ dependencies {
     api(libs.androidx.localbroadcast)
 }
 
+// this is needed for reproducible builds
+// by default it puts a non-deterministic footer message: Copyright 2026
+// https://github.com/guardianproject/tor-android/issues/66
+dokka {
+    pluginsConfiguration.html {
+        footerMessage.set("")
+    }
+}
+
 tasks.register<Jar>("sourcesJar") {
-    description = "Create jar file with sources for TorService.java"
+    description = "Create jar file with sources for this project"
     archiveBaseName.set("tor-android-${getVersionNameFromGitTag().get()}")
     archiveClassifier.set("sources")
     from("src/main/java", "src/main/kotlin")
