@@ -4,6 +4,7 @@
 - BUILD: Remove `showsetup` Makefile target. Stop assigning now unused `NDK_BIT` in Makefile
 - BUILD: Javadoc task is now reproducible, closes longstanding https://github.com/guardianproject/tor-android/issues/66
 - BUILD: Ship release builds with isMinifyEnabled=true. Ship consumer proguard rules to prevent mangling of JNI classes. Closes https://github.com/guardianproject/tor-android/issues/70
+- BUILD: Modify `tor-droid-make.sh` to **stop** building the sample app. It wastes time when making debug AARs, and will make everything on Tor's GitLab's CI much faster
 
 ## 0.4.9.18.1 - December 3, 2026
 - BUG: Fix use-after-free bug when when socket() or connect() fails in prepareFileDescriptor. Causes crashes on devices with MTE enabled (default on GrapheneOS on Pixel8+ https://github.com/guardianproject/tor-android/issues/204

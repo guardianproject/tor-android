@@ -79,7 +79,7 @@ build_external_dependencies()
 
 build_geoip()
 {
-    echo "instaling geoip android res/raw files"
+    echo "installing geoip android res/raw files"
     mkdir -p tor-android-binary/src/main/res/raw
     cp -fv external/tor/src/config/geoip tor-android-binary/src/main/res/raw
     cp -fv external/tor/src/config/geoip6 tor-android-binary/src/main/res/raw
@@ -91,9 +91,9 @@ build_app()
     build_external_dependencies
     build_geoip
     if [ -z $1 ] || [ $1 = 'debug' ]; then
-        ./gradlew --warning-mode all assembleDebug sourcesJar
+        ./gradlew --warning-mode all tor-android-binary:assembleDebug sourcesJar
     else
-        ./gradlew --warning-mode all assembleRelease javadocJar sourcesJar
+        ./gradlew --warning-mode all tor-android-binary:assembleRelease javadocJar sourcesJar
     fi
 }
 
