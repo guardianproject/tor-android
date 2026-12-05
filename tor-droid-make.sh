@@ -40,7 +40,7 @@ check_android_dependencies()
     # openssl wants a var called ANDROID_NDK_HOME
     if [ ! -e "$ANDROID_NDK_HOME" ]; then
 	ndkVersion=$(sed -En 's,NDK_REQUIRED_REVISION *:?= *([0-9.]+).*,\1,p' external/Makefile)
-	echo $ANDROID_HOME/ndk/$ndkVersion/source.properties
+	echo "$ANDROID_HOME/ndk/$ndkVersion/source.properties"
 	if [ -n "$ANDROID_NDK_ROOT" ]; then
 	    export ANDROID_NDK_HOME="$ANDROID_NDK_ROOT"
 	elif [ -e "$ANDROID_HOME/ndk/$ndkVersion/source.properties" ]; then
@@ -65,15 +65,15 @@ build_external_dependencies()
     fi
     make -C external -f build-tools
     for abi in $abis; do
-	default_abis=`echo $default_abis | sed -E "s,(\s?)$abi(\s?),\1\2,"`
+	default_abis=$(echo "$default_abis" | sed -E "s,(\s?)$abi(\s?),\1\2,")
 	APP_ABI=$abi make -C external clean
 	APP_ABI=$abi make -C external
 	binary=external/lib/$abi/libtor.so
-	test -e $binary || (echo ERROR $abi missing $binary; exit 1)
+	test -e "$binary" || (echo "ERROR $abi missing $binary"; exit 1)
     done
     for abi in $default_abis; do
-	echo remove dangling symlink: $abi
-	rm -f tor-android-binary/src/main/jniLibs/$abi
+	echo remove dangling symlink: "$abi"
+	rm -f "tor-android-binary/src/main/jniLibs/$abi"
     done
 }
 
@@ -90,7 +90,7 @@ build_app()
     echo "Building tor-android"
     build_external_dependencies
     build_geoip
-    if [ -z $1 ] || [ $1 = 'debug' ]; then
+    if [ -z "$1" ] || [ "$1" = "debug" ]; then
         echo "Building debug AAR"
         ./gradlew --warning-mode all tor-android-binary:assembleDebug
     else
@@ -124,21 +124,22 @@ default_abis="arm64-v8a armeabi-v7a x86_64"
 abis=$default_abis
 build_type="debug"
 
-if [ -z $option ]; then
+if [ -z "$option" ]; then
     show_options
 fi
 shift
 
-while getopts 'a:b:c' opts; do
+while getopts "a:b:c" opts; do
     case $opts in
         a) abis=${OPTARG:-$abis} ;;
         b) build_type=${OPTARG:-$build_type} ;;
         c) clean=clean ;;
+        *) exit 1;;
     esac
 done
 
 case "$option" in
-    "fetch") fetch_submodules $clean ;;
-    "build") build_app $build_type ;;
+    "fetch") fetch_submodules "$clean" ;;
+    "build") build_app "$build_type" ;;
     *) show_options ;;
 esac
