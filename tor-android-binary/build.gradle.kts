@@ -86,13 +86,11 @@ tasks.register<Jar>("javadocJar") {
 afterEvaluate {
     publishing {
         publications {
-            val libraryGroup = "info.guardianproject"
-            val libraryArtifactId = "tor-android"
             val libraryUrl = "https://github.com/guardianproject/tor-android"
             create<MavenPublication>("release") {
                 from(components["release"])
-                groupId = libraryGroup
-                artifactId = libraryArtifactId
+                groupId = "info.guardianproject"
+                artifactId = "tor-android"
                 version = versionName
 
                 pom {
