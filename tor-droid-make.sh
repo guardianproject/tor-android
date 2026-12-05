@@ -93,7 +93,7 @@ build_app()
     if [ -z $1 ] || [ $1 = 'debug' ]; then
         ./gradlew --warning-mode all tor-android-binary:assembleDebug
     else
-        ./gradlew --warning-mode all tor-android-binary:assembleRelease javadocJar sourcesJar
+        ./gradlew --warning-mode all tor-android-binary:assembleRelease tor-android-binary:javadocJar tor-android-binary:sourcesJar
     fi
 }
 
