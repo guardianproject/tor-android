@@ -102,8 +102,6 @@ buildinfo()
     artifact=$1
     v=$2
     aar=$3
-    jv=$(java -XshowSettings:properties -version 2>&1 | sed -En 's,.*java\.version\s+=\s+(.*),\1,p')
-    vendor=$(java -XshowSettings:properties -version 2>&1 | sed -En 's,.*java\.vendor\s+=\s+(.*),\1,p')
     buildinfo=$(printf $aar | sed 's,\.aar$,.buildinfo,')
     cat > $buildinfo <<EOF
 # https://reproducible-builds.org/docs/jvm/
