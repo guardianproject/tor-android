@@ -1,3 +1,7 @@
+## UPCOMING
+- BUILD: Removed duplicate call to `check_android_dependencies` in `tor-droid-make.sh` when making a release build 
+- BUILD: Removed unused variables in `tor-droid-make.sh`'s `build_info` function
+
 ## 0.4.9.18.1 - December 3, 2026
 - BUG: Fix use-after-free bug when when socket() or connect() fails in prepareFileDescriptor. Causes crashes on devices with MTE enabled (default on GrapheneOS on Pixel8+ https://github.com/guardianproject/tor-android/issues/204
 - MISC: Remove GP patch 0015-add-Guardian-Project-FUNDING.yml.patch - it was a funding file on Guardian Project's old Gitlab fork of tor

@@ -212,8 +212,6 @@ release()
 	exit 1
     fi
 
-    check_android_dependencies
-
     # tame the build log to fit into GitLab CI's 4MB limit
     export V=0
 
