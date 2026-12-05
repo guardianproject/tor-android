@@ -95,7 +95,7 @@ build_app()
         ./gradlew --warning-mode all tor-android-binary:assembleDebug
     else
         echo "Building release AAR"
-        ./gradlew --warning-mode all tor-android-binary:assembleRelease tor-android-binary:javadocJar tor-android-binary:sourcesJar
+        ./gradlew --warning-mode all tor-android-binary:assembleRelease
     fi
 }
 

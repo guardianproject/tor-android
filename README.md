@@ -162,18 +162,3 @@ on how to add `tor-android` to a Gradle project.
 
 ### `sampletorapp/build.gradle.kts`
 After a release is published, update the version of `tor-android` used in the sample app's Gradle configuration (defined in `gradle/libs.versions.toml`).
-
-## Publishing `tor-android`
-
-Once you build the binaries, you can use Gradle tasks to publish this in various ways, if you have the right credentials:
-
-```bash
-# Publish to your local Maven repository:
-./gradlew publishToMavenLocal
-
-# Publish to GitHub packages:
-./gradlew publishReleasePublicationToGitHubPackagesRepository
-
-# Publish to Gradle Central:
-./gradlew publishAggregationToCentralPortal
-```

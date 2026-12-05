@@ -3,7 +3,6 @@ agp = "9.5.3"
 androidx-localbroadcast = "1.1.0"
 appcompat = "1.8.0"
 dokka = "2.3.0"
-nmcp = "1.6.2"
 tor-android = "0.4.9.18.1"
 version-catalog-update = "1.1.2"
 
@@ -17,5 +16,4 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 dokka-javadoc = { id = "org.jetbrains.dokka-javadoc", version.ref = "dokka" }
-nmcp-aggregation = { id = "com.gradleup.nmcp.aggregation", version.ref = "nmcp" }
 version-catalog-update = { id = "nl.littlerobots.version-catalog-update", version.ref = "version-catalog-update" }
