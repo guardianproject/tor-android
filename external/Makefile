@@ -33,29 +33,24 @@ ifneq ($(filter arm64-v8a, $(APP_ABI)),)
  ALTHOST := $(HOST)
  GREP_CHECK := aarch64
  NDK_ABI := arm64
- NDK_BIT := 64
 endif
 ifneq ($(filter armeabi-v7a, $(APP_ABI)),)
  HOST := armv7a-linux-androideabi
  ALTHOST := arm-linux-androideabi
  GREP_CHECK := EABI5
  NDK_ABI := arm
- NDK_BIT := 32
 endif
 ifneq ($(filter x86, $(APP_ABI)),)
  HOST := i686-linux-android
  ALTHOST := $(HOST)
- ##GREP_CHECK := 80386
  GREP_CHECK := i386
  NDK_ABI := x86
- NDK_BIT := 32
 endif
 ifneq ($(filter x86_64, $(APP_ABI)),)
  HOST := x86_64-linux-android
  ALTHOST := $(HOST)
  GREP_CHECK := x86-64
  NDK_ABI := x86_64
- NDK_BIT := 64
 endif
 
 NDK_UNAME := $(shell uname -s | tr '[A-Z]' '[a-z]')
@@ -306,21 +301,3 @@ PREBUILD_SHARED_LIBRARY-clean:
 # cleanup, cleanup, put the toys away
 
 clean: zlib-clean openssl-clean libevent-clean zstd-clean tor-clean
-
-
-#------------------------------------------------------------------------------#
-# debugging stuff
-
-showsetup:
-	@echo "ALL_CFLAGS: $(ALL_CFLAGS)"
-	@echo "APP_ABI: $(APP_ABI)"
-	@echo "CC: $$CC"
-	@echo "CFLAGS: $$CFLAGS"
-	@echo "HOST: $(HOST)"
-	@echo "NDK_ABI: $(NDK_ABI)"
-	@echo "NDK_BIT: $(NDK_BIT)"
-	@echo "NDK_PLATFORM_LEVEL: $(NDK_PLATFORM_LEVEL)"
-	@echo "PATH: $$PATH"
-	@echo "REPRODUCIBLE_CFLAGS: $(REPRODUCIBLE_CFLAGS)"
-	@echo "SOURCE_DATE_EPOCH: $$SOURCE_DATE_EPOCH"
-	@echo "TZ: $$TZ"

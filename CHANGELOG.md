@@ -1,6 +1,7 @@
 ## UPCOMING
 - BUILD: Removed duplicate call to `check_android_dependencies` in `tor-droid-make.sh` when making a release build 
 - BUILD: Removed unused variables in `tor-droid-make.sh`'s `build_info` function
+- BUILD: Remove `showsetup` Makefile target. Stop assigning now unused `NDK_BIT` in Makefile
 
 ## 0.4.9.18.1 - December 3, 2026
 - BUG: Fix use-after-free bug when when socket() or connect() fails in prepareFileDescriptor. Causes crashes on devices with MTE enabled (default on GrapheneOS on Pixel8+ https://github.com/guardianproject/tor-android/issues/204
