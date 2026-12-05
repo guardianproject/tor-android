@@ -20,27 +20,16 @@ Tor protects your privacy on the internet by hiding the connection between your 
 
 ## Using `tor-android` in your project
 
-### Gradle Configuration
+Add the `tor-android` dependency to your project:
 
-First, add the Guardian Project's maven repo to your top level Gradle file:
-
-```kts
-allprojects {
-    repositories {
-        // ...
-        maven { uri("https://raw.githubusercontent.com/guardianproject/gpmaven/master") }
-    }
-}
-```
-
-Then add the `tor-android` dependency to your project:
 ```kts
 dependencies {
     implementation("info.guardianproject:tor-android:0.4.9.18")
 }
-
 ```
-#### *NOTE:* previously you needed to declare a Gradle dependency for jtorctl, this is no longer needed in all newer builds of tor-android! 
+
+#### *NOTE:* previously you needed to declare a Gradle dependency for jtorctl, this is no longer needed in all newer builds of tor-android!
+#### *NOTE:* previously you needed to add the Guardian Project's Maven repository to your `settings.gradle.kts` file. This can be removed.
 
 ### Declare Necessary Permissions in your app: `INTERNET` and (optionally also) `ACCESS_LOCAL_NETWORK`
 

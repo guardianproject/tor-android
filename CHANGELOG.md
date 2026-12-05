@@ -8,6 +8,7 @@
 - BUILD: Remove deprecated JVM `.buildinfo` file from `tor-droid-make.sh`. See: https://reproducible-builds.org/docs/jvm/#buildinfo-file
 - BUILD: Remove `sourcesJar` gradle task from debug builds started from `tor-droid-make.sh`. The AAR is unobfuscated.
 - BUILD: Remove `bundle` and `release` subcommands in `tor-droid-make.sh` after confirming with @n8fr8 that they havne't been used to make builds in sometime. Also removes antiquated helper functions like `pom` which used to be used for Maven
+- BUILD: Remove Guardian Project Maven Repository instruction from `README.md` and from `settings.gradle`. Current (from Guardian Project) and Future Releases (from Tor Project) will be on Maven Central.
 
 ## 0.4.9.18.1 - December 3, 2026
 - BUG: Fix use-after-free bug when when socket() or connect() fails in prepareFileDescriptor. Causes crashes on devices with MTE enabled (default on GrapheneOS on Pixel8+ https://github.com/guardianproject/tor-android/issues/204
