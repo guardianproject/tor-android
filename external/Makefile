@@ -19,13 +19,9 @@ endif
 NDK_REVISION := $(shell sed -n 's,^Pkg.Revision *= *\([^ ]*\),\1,p' $(ANDROID_NDK_HOME)/source.properties)
 NDK_PROCESSOR := x86_64
 NDK_REQUIRED_REVISION := 30.0.16248370
-MIN_NDK_VERSION := 30
 NDK_PLATFORM_LEVEL := 24
-ifeq ($(shell test $(MIN_NDK_VERSION) -gt $(firstword $(subst ., ,$(NDK_REVISION))); echo $$?),0)
- $(error NDK r$(MIN_NDK_VERSION) or newer required! r$(NDK_REVISION) is installed at $(ANDROID_NDK_HOME).)
-endif
 ifneq ($(NDK_REQUIRED_REVISION), $(NDK_REVISION))
- $(warning WARNING: NDK $(NDK_REQUIRED_REVISION) required for reproducible builds, $(NDK_REVISION) is installed.)
+ $(error NDK $(NDK_REQUIRED_REVISION) is required!
 endif
 
 ifneq ($(filter arm64-v8a, $(APP_ABI)),)
