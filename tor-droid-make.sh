@@ -91,7 +91,7 @@ build_app()
     build_external_dependencies
     build_geoip
     if [ -z $1 ] || [ $1 = 'debug' ]; then
-        ./gradlew --warning-mode all tor-android-binary:assembleDebug sourcesJar
+        ./gradlew --warning-mode all tor-android-binary:assembleDebug
     else
         ./gradlew --warning-mode all tor-android-binary:assembleRelease javadocJar sourcesJar
     fi
