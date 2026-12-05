@@ -37,8 +37,8 @@ build-tor-android:
     - yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
     - $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;30.0.16248370" "platforms;android-37.2" "build-tools;37.0.0"
     # needed to apply patches with git am
-    - git config user.email "tor-android@gitlab.runner"
-    - git config user.name ".gitlab-ci.yml"
+    - git config --global user.email "tor-android@gitlab.runner"
+    - git config --global user.name ".gitlab-ci.yml"
     - git submodule update --init --recursive
   script:
     - chmod +x ./tor-droid-make.sh gradlew
