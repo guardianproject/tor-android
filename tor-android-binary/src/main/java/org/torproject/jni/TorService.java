@@ -4,6 +4,7 @@ import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Binder;
+import android.os.Build;
 import android.os.FileObserver;
 import android.os.IBinder;
 import android.os.Process;
@@ -261,6 +262,45 @@ public class TorService extends Service implements TorControlCommands {
     };
 
     /**
+     * Create a {@link FileObserver} that counts down {@code countDownLatch} when
+     * {@link #CONTROL_SOCKET_NAME} is created inside {@code observeDir}.
+     * <p>
+     * {@link FileObserver#FileObserver(File)} was only added in Android 10
+     * (API 29).  Calling it on an older device fails at runtime with
+     * {@link NoSuchMethodError} ("No direct method
+     * (Ljava/io/File;)V in class Landroid/os/FileObserver;"), so Android 9 and
+     * older must use the deprecated {@link FileObserver#FileObserver(String)}
+     * constructor, which exists since API 1.
+     *
+     * @see <a href="https://developer.android.com/reference/android/os/FileObserver#FileObserver(java.io.File)">FileObserver(File)</a>
+     */
+    private static FileObserver newControlSocketFileObserver(String observeDir, CountDownLatch countDownLatch) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            return new FileObserver(new File(observeDir)) {
+                @Override
+                public void onEvent(int event, @Nullable String name) {
+                    handleControlSocketEvent(event, name, countDownLatch);
+                }
+            };
+        }
+        @SuppressWarnings("deprecation")
+        var legacyFileObserver = new FileObserver(observeDir) {
+            @Override
+            public void onEvent(int event, @Nullable String name) {
+                handleControlSocketEvent(event, name, countDownLatch);
+            }
+        };
+        return legacyFileObserver;
+    }
+
+    private static void handleControlSocketEvent(int event, @Nullable String name,
+                                                 CountDownLatch countDownLatch) {
+        if ((event & FileObserver.CREATE) > 0 && CONTROL_SOCKET_NAME.equals(name)) {
+            countDownLatch.countDown();
+        }
+    }
+
+    /**
      * This waits for {@link #CONTROL_SOCKET_NAME} to be created by {@code tor},
      * then continues on to connect to the {@code ControlSocket} as described in
      * {@link #getControlSocket(Context)}.  As a failsafe, this will only wait
@@ -275,14 +315,7 @@ public class TorService extends Service implements TorControlCommands {
             try {
                 final var countDownLatch = new CountDownLatch(1);
                 final var observeDir = getAppTorServiceDataDir(TorService.this).getAbsolutePath();
-                var controlPortFileObserver = new FileObserver(new File(observeDir)) {
-                    @Override
-                    public void onEvent(int event, @Nullable String name) {
-                        if ((event & FileObserver.CREATE) > 0 && CONTROL_SOCKET_NAME.equals(name)) {
-                            countDownLatch.countDown();
-                        }
-                    }
-                };
+                var controlPortFileObserver = newControlSocketFileObserver(observeDir, countDownLatch);
                 controlPortFileObserver.startWatching();
                 controlPortThreadStarted.countDown();
                 countDownLatch.await(10, TimeUnit.SECONDS);
