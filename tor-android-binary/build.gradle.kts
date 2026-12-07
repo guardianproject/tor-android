@@ -130,7 +130,7 @@ afterEvaluate {
 
             register<MavenPublication>("snapshot") {
                 groupId = "org.torproject.snapshots"
-                artifactId = "onionmasq"
+                artifactId = "tor-android"
                 version = "$versionName-SNAPSHOT"
 
                 afterEvaluate {
@@ -154,7 +154,7 @@ afterEvaluate {
 
             maven {
                 name = "GitLab"
-                url = uri("https://gitlab.torproject.org/api/v4/projects/1192/packages/maven")
+                url = uri("https://gitlab.torproject.org/api/v4/projects/4029/packages/maven")
                 credentials(HttpHeaderCredentials::class.java) {
                     name = mavenUserName
                     value = mavenPassword
