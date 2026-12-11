@@ -2,7 +2,7 @@
 agp = "9.5.3"
 androidx-localbroadcast = "1.1.0"
 appcompat = "1.8.0"
-dokka = "2.3.0"
+dokka = "2.3.1"
 tor-android = "0.4.9.18.1"
 version-catalog-update = "1.1.2"
 
