@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+Run the following command to update this file after adding or updating a dependency:
+
+./gradlew -\-write-verification-metadata sha256 help -\-rerun-tasks
+
+(remove the backslashes before running)
+
+Depending on which dependency you've updated, you may have to run an actual build action instead of
+just `help`. You can add `-x android:makeJniLibraries` to skip building the Android native
+libraries.
+
+If you are updating a dependency, please manually remove/clean up the old version of that dependency.
+
+If you are updating a lot of dependencies at once (e.g. to update the Android Gradle Plugin), you can delete all the
+components listed in the <components> block below, and fully re-generate them by running:
+
+   ./gradlew -\-refresh-dependencies -\-write-verification-metadata sha256  build assembleAndroidTest android:lintDebug -PandroidArchs=arm,arm64 -Dos.name="Mac OS X"
+   ./gradlew -\-refresh-dependencies -\-write-verification-metadata sha256  build assembleAndroidTest android:lintDebug -PandroidArchs=arm,arm64 -Dos.name=Linux
+   ./gradlew -\-refresh-dependencies -\-write-verification-metadata sha256  build assembleAndroidTest android:lintDebug -PandroidArchs=arm,arm64 -Dos.name=Windows
+
+For more information, see:
+https://docs.gradle.org/current/userguide/dependency_verification.html
+-->
+
+<verification-metadata
+    xmlns="https://schema.gradle.org/dependency-verification"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://schema.gradle.org/dependency-verification https://schema.gradle.org/dependency-verification/dependency-verification-1.3.xsd">
+    <configuration>
+        <!-- verify .pom and .module files -->
+        <verify-metadata>true</verify-metadata>
+        <!-- verify .asc PGP files that come with the artifacts -->
+        <verify-signatures>true</verify-signatures>
+        <!-- use human readable keyring format -->
+        <keyring-format>armored</keyring-format>
+        <!-- read keys in a local file, fewer requests to network -->
+        <key-servers enabled="false" />
+    </configuration>
+    <components>
+    </components>
+</verification-metadata>
