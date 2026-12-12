@@ -14,6 +14,7 @@
 - BUILD: Add `gradle/verification-keyring.keys` and `gradle/verification-metadata.xml` to enable dependency varification on artifacts sourced through Gradle
 - BUILD: Pin JVM Version and Vendor in `gradle/gradle-daemon-jvm.properties`. Use this to ensure proejct is always built with the pinned JVM in `tor-android-binary`'s `build.gradle.kts`
 - BUILD: Fixed a minor issue that prevented build repdocubility when running jobs on Gitlab's CI. Verified that a local build and a CI build are byte-for-byte identical.
+- BUILD: Update Gradle Wrapper from 9.9.3->9.9.4
 
 ## 0.4.9.18.1 - December 3, 2026
 - BUG: Fix use-after-free bug when when socket() or connect() fails in prepareFileDescriptor. Causes crashes on devices with MTE enabled (default on GrapheneOS on Pixel8+ https://github.com/guardianproject/tor-android/issues/204
