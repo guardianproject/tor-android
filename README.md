@@ -1,10 +1,15 @@
 # Tor Android
 
-This is native Android `TorService` built on the Tor shared library built for
-Android. The included `libtor.so` binaries can also be used directly as a tor
-daemon.
+Tor Android provides a shippable, up-to-date Tor shared library for modern Android architectures.
 
-Currently, Tor Android is built with the following versions of `tor`, `libevent`, `openssl`, `zlib` and `zstd`:
+It includes:
+- a class `TorService` which lets you start `tor` in as an Android `Service`
+- utilities for installing and using `geoip` and `geoip6` files with `tor`
+- a series of classes for communicating with `tor` over the control port
+
+You can also directly use the included `libtor.so` binary to easily embed `tor` into your application.
+
+Currently, Tor Android is built these versions of `tor`, `libevent`, `openssl`, `zlib` and `zstd`:
 
 | Component |                                                                           Version |
 |:----------|----------------------------------------------------------------------------------:|
@@ -60,10 +65,6 @@ Additionally, on Android 17 and up, declaring `ACCESS_LOCAL_NETWORK` on its own 
 
 `tor-android` is generally built on Linux, but it can also be built on [macOS](https://github.com/guardianproject/tor-android/pull/186)
 
-It can be built reproducibly using the included Vagrant VM setup.  That will
-run with either `libvirt` or VirtualBox.  The provisioning is based on the
-"release" job in `.gitlab-ci.yml`.
-
 ### Building on Debian
 First install the prerequisite packages:
 
@@ -89,7 +90,6 @@ sudo apt install autoconf \
     ca-certificates \
     po4a \
     libzstd-dev
-sudo apt install linux-headers-$(uname -r)
 ```
 
 *(NOTE: see instructions for [building Tor on Debian](https://gitlab.com/torproject/tor/-/blob/main/.gitlab-ci.yml?ref_type=heads) for a starting point on the latest Debian dependencies needed to build `tor`...)*
