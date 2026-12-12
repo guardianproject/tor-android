@@ -11,6 +11,7 @@
 - BUILD: Remove Guardian Project Maven Repository instruction from `README.md` and from `settings.gradle`. Current (from Guardian Project) and Future Releases (from Tor Project) will be on Maven Central.
 - BUILD: No logner define `sourcesJar` and `javadocJar` tasks in `build.gradle.kts` and use them in `tor-droid-make.sh`. They aren't used in that context, and they're generated again with Maven when publishing a release anyway.
 - BUILD: Use TPO's podman Container to create/resolve a container for building tor-android. Uplate `.gitlab-ci.yml` to build debug AARs with it.
+- BUILD: Add `gradle/verification-keyring.keys` and `gradle/verification-metadata.xml` to enable dependency varification on artifacts sourced through Gradle
 
 ## 0.4.9.18.1 - December 3, 2026
 - BUG: Fix use-after-free bug when when socket() or connect() fails in prepareFileDescriptor. Causes crashes on devices with MTE enabled (default on GrapheneOS on Pixel8+ https://github.com/guardianproject/tor-android/issues/204
