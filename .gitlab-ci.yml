@@ -143,9 +143,6 @@ android-build-debug-aar:
     - job: resolve-image
       artifacts: true
   before_script:
-    # this git user config is needed to apply patches with git am...
-    - git config --global user.email "tor-android@gitlab.runner"
-    - git config --global user.name ".gitlab-ci.yml"
     - git submodule update --init --recursive
     - chmod +x tor-droid-make.sh gradlew
   script:

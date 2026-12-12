@@ -2,6 +2,23 @@
 
 set -e
 
+
+# used to apply patches to tor in a reproducible way...
+restore_git_config()
+{
+  if [[ $had_email == yes ]]; then
+    git config --local user.email "$old_email"
+  else
+    git config --local --unset user.email 2>/dev/null || true
+  fi
+
+  if [[ $had_name == yes ]]; then
+    git config --local user.name "$old_name"
+  else
+    git config --local --unset user.name 2>/dev/null || true
+  fi
+}
+
 fetch_submodules()
 {
     # make external/tor something you have to add with git add -f
@@ -20,7 +37,15 @@ fetch_submodules()
     git submodule update --init --recursive
     echo "Applying Guardian Project's c-tor patchset from external/guardian-tor-patches..."
     cd external/tor
+    # for reproducible builds, apply git patches as the same username + email
+    old_email=$(git config --local --get user.email || true)
+    old_name=$(git config --local --get user.name || true)
+    had_email=$(git config --local --get user.email >/dev/null 2>&1 && echo yes || echo no)
+    had_name=$(git config --local --get user.name >/dev/null 2>&1 && echo yes || echo no)
+    git config --local user.email "tor-android@git"
+    git config --local user.name "tor-droid-make.sh"
     git am --committer-date-is-author-date --empty=keep ../guardian-tor-patches/*.patch
+    restore_git_config
     cd ../..
     echo "Guardian Project patches applied!"
 }
