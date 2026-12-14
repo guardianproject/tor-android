@@ -271,6 +271,7 @@ public class TorService extends Service implements TorControlCommands {
      * (Ljava/io/File;)V in class Landroid/os/FileObserver;"), so Android 9 and
      * older must use the deprecated {@link FileObserver#FileObserver(String)}
      * constructor, which exists since API 1.
+     * @see <a href="https://github.com/guardianproject/tor-android/pull/206/changes">...</a>
      *
      * @see <a href="https://developer.android.com/reference/android/os/FileObserver#FileObserver(java.io.File)">FileObserver(File)</a>
      */
@@ -283,6 +284,8 @@ public class TorService extends Service implements TorControlCommands {
                 }
             };
         }
+
+        // use deprecated constructor on APIs 24-28
         @SuppressWarnings("deprecation")
         var legacyFileObserver = new FileObserver(observeDir) {
             @Override

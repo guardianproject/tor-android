@@ -1,4 +1,5 @@
 ## UPCOMING
+- BUG: Fix FileObserver constructor crashing on Android APIs 24-28. Credits to @pier-bezuhoff for reporting the issue and @sergchentsov for the elegant fix! https://github.com/guardianproject/tor-android/issues/205
 - BUILD: Removed duplicate call to `check_android_dependencies` in `tor-droid-make.sh` when making a release build 
 - BUILD: Removed unused variables in `tor-droid-make.sh`'s `build_info` function
 - BUILD: Remove `showsetup` Makefile target. Stop assigning now unused `NDK_BIT` in Makefile
