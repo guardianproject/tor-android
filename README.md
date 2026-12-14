@@ -1,4 +1,6 @@
-  # Tor Android
+# Tor Android
+
+> **tor-android** is moving to [The Tor Project's GitLab](https://gitlab.torproject.org/tpo/mobile/tor-android)! This repository will soon be sunsetted. Instructions on how to migrate to the new repository will be released soon...
 
 Tor Android provides a shippable, up-to-date Tor shared library for modern Android architectures.
 
