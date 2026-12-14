@@ -284,11 +284,6 @@ endif
 	@echo "Checking for TorService java bindings in libtor.so:"
 	grep "Java_org_torproject_jni_TorService" $(INSTALL_DIR)/libtor.so
 
-	# this requires unit tests to run, uncomment when CI or anything uses these tests like they did before
-	# 	install -d $(EXTERNAL_ROOT)/test/$(APP_ABI)
-	# 	cp tor/src/test/test tor/src/test/test-memwipe tor/src/test/test-slow \
-	#	$(EXTERNAL_ROOT)/test/$(APP_ABI)
-
 PREBUILD_SHARED_LIBRARY-clean:
 	-rm $(INSTALL_DIR)/libtor.so
 
