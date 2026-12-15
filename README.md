@@ -94,15 +94,7 @@ sudo apt install autoconf \
     libzstd-dev
 ```
 
-*(NOTE: see instructions for [building Tor on Debian](https://gitlab.com/torproject/tor/-/blob/main/.gitlab-ci.yml?ref_type=heads) for a starting point on the latest Debian dependencies needed to build `tor`...)*
-
-You'll need a valid JDK setup on your system. An easy way to obtain a correctly configured one is to [install SDKMAN](https://sdkman.io/). With SDKMAN installed, you can obtain and use Java 25 like so:
-
-```bash
-sdk init 
-sdk install java 25.0.2-tem
-sdk use java 25.0.2-tem
-``` 
+*(NOTE: see instructions for [building Tor on Debian](https://torproject.gitlab.org/tpo/mobile/tor-android/-/blob/main/.gitlab-ci.yml?ref_type=heads) for a starting point on the latest Debian dependencies needed to build `tor`...)*
 
 Then obtain the Android SDK and NDK. The Android SDK is installed by default with Android Studio, and the NDK can be downloaded from within Android Studio's SDK manager.
 
