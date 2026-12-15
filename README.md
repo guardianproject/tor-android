@@ -31,7 +31,7 @@ Add the `tor-android` dependency to your project:
 
 ```kts
 dependencies {
-    implementation("info.guardianproject:tor-android:0.4.9.18.1")
+    implementation("info.guardianproject:tor-android:0.4.9.18.2")
 }
 ```
 
