@@ -21,7 +21,7 @@ NDK_PROCESSOR := x86_64
 NDK_REQUIRED_REVISION := 30.0.16248370
 NDK_PLATFORM_LEVEL := 24
 ifneq ($(NDK_REQUIRED_REVISION), $(NDK_REVISION))
- $(error NDK $(NDK_REQUIRED_REVISION) is required!
+ $(error NDK $(NDK_REQUIRED_REVISION) is required!)
 endif
 
 ifneq ($(filter arm64-v8a, $(APP_ABI)),)
