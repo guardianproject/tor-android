@@ -15,7 +15,6 @@
  */
 package org.torproject.android.sample
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.ComponentName
@@ -26,42 +25,31 @@ import android.content.ServiceConnection
 import android.os.Bundle
 import android.os.IBinder
 import android.util.Log
-import android.webkit.WebView
-import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import org.torproject.android.sample.databinding.ActivityMainBinding
 import org.torproject.jni.TorService
 
-class MainActivity : Activity() {
+const val TAG = "SampleTorApp"
+const val TOR_PROJECT_CONNECTION_CHECK_URL = "https://check.torproject.org/"
 
-    companion object {
-        const val TAG = "SampleTorApp"
-        const val TOR_PROJECT_CONNECTION_CHECK_URL = "https://check.torproject.org/"
-    }
+class MainActivity : Activity() {
+    private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        val webView = findViewById<WebView>(R.id.webview)
-        val statusTextView = findViewById<TextView>(R.id.status)
-
-        val webViewClient = GenericWebViewClient()
-        webViewClient.setRequestCounterListener(object :
-            GenericWebViewClient.RequestCounterListener {
-            @SuppressLint("SetTextI18n")
-            override fun countChanged(requestCount: Int) {
-                runOnUiThread { statusTextView.text = "Request Count: $requestCount" }
-            }
-
-        })
-        webView.webViewClient = webViewClient
+        binding.webview.webViewClient = GenericWebViewClient { count ->
+            runOnUiThread { binding.tvCounter.text = count.toString() }
+        }
 
         val torServiceReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 val status = intent.getStringExtra(TorService.EXTRA_STATUS)
                 Toast.makeText(context, status, Toast.LENGTH_SHORT).show()
-                webView.loadUrl(TOR_PROJECT_CONNECTION_CHECK_URL)
+                binding.webview.loadUrl(TOR_PROJECT_CONNECTION_CHECK_URL)
             }
         }
 
@@ -73,9 +61,8 @@ class MainActivity : Activity() {
         )
 
         bindService(Intent(this, TorService::class.java), object : ServiceConnection {
-            override fun onServiceConnected(name: ComponentName?, service: IBinder) {
+            override fun onServiceConnected(name: ComponentName, service: IBinder) {
                 val torService = (service as TorService.LocalBinder).service
-
                 while (torService.torControlConnection == null) {
                     try {
                         Thread.sleep(500)
@@ -84,12 +71,11 @@ class MainActivity : Activity() {
                     }
                 }
 
-                Toast.makeText(this@MainActivity, "Got Tor control connection", Toast.LENGTH_LONG)
-                    .show()
+                Toast.makeText(torService, R.string.ctrlport_connected, Toast.LENGTH_LONG).show()
             }
 
             override fun onServiceDisconnected(name: ComponentName?) {
-                Log.d(TAG, "service disconnected")
+                Log.d(TAG, "TorService disconnected")
             }
 
         }, BIND_AUTO_CREATE)

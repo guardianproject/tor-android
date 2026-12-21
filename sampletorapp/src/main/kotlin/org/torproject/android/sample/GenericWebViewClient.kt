@@ -15,6 +15,7 @@
  */
 package org.torproject.android.sample
 
+import android.util.Log
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -26,86 +27,52 @@ import java.net.HttpURLConnection
 import java.net.InetSocketAddress
 import java.net.Proxy
 import java.net.URL
-import kotlin.concurrent.Volatile
 
-class GenericWebViewClient : WebViewClient() {
-    private var requestCounter = 0
+const val SOCKS_PROXY_PORT = 9050
 
-    interface RequestCounterListener {
+class GenericWebViewClient(
+    private var requestCounter: Int = 0,
+    private val requestCounterListener: RequestCounterListener
+) : WebViewClient() {
+
+    fun interface RequestCounterListener {
         fun countChanged(requestCount: Int)
     }
 
-    @Volatile
-    private var requestCounterListener: RequestCounterListener? = null
-
-    fun setRequestCounterListener(requestCounterListener: RequestCounterListener) {
-        this.requestCounterListener = requestCounterListener
-    }
-
     override fun shouldInterceptRequest(
-        view: WebView?,
-        request: WebResourceRequest
+        v: WebView, request: WebResourceRequest
     ): WebResourceResponse {
-        requestCounter++
-        if (requestCounterListener != null) {
-            requestCounterListener!!.countChanged(requestCounter)
-        }
 
-        val urlString: String =
-            request.url.toString().split("#".toRegex()).dropLastWhile { it.isEmpty() }
-                .toTypedArray()[0]
+        requestCounterListener.countChanged(requestCounter++)
+        val urlString = request.url.toString().substringBefore("#").trim()
 
         try {
-            val connection: HttpURLConnection
-            val proxied = true
-            if (proxied) {
-                val proxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress("localhost", 9050))
-                connection = URL(urlString).openConnection(proxy) as HttpURLConnection
-            } else {
-                connection = URL(urlString).openConnection() as HttpURLConnection
-            }
-
+            val proxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress("localhost", SOCKS_PROXY_PORT))
+            val connection = URL(urlString).openConnection(proxy) as HttpURLConnection
             connection.requestMethod = request.method
-            for ((key, value) in request.requestHeaders) {
-                connection.setRequestProperty(key, value)
-            }
+            request.requestHeaders.forEach { (k, v) -> connection.setRequestProperty(k, v) }
 
-            // transform response to required format for WebResourceResponse parameters
-            val `in` = BufferedInputStream(connection.getInputStream())
-            val encoding = connection.contentEncoding
-            connection.headerFields
-            val responseHeaders = HashMap<String?, String?>()
-            for (key in connection.headerFields.keys) {
-                responseHeaders[key] = connection.getHeaderField(key)
-            }
-
-            var mimeType = "text/plain"
-            if (connection.contentType != null && connection.contentType.isNotEmpty()) {
-                mimeType =
-                    connection.contentType.split("; ".toRegex()).dropLastWhile { it.isEmpty() }
-                        .toTypedArray()[0]
-            }
+            val mimeType =
+                if (connection.contentType.isNullOrEmpty()) "text/plain"
+                else connection.contentType.substringBefore(";").trim()
 
             return WebResourceResponse(
                 mimeType,
-                encoding,
-                connection.getResponseCode(),
-                connection.getResponseMessage(),
-                responseHeaders,
-                `in`
+                connection.contentEncoding,
+                connection.responseCode,
+                connection.responseMessage,
+                request.requestHeaders,
+                BufferedInputStream(connection.getInputStream())
             )
-        } catch (_: IOException) {
+
+        } catch (e: IOException) {
+            Log.e(TAG, e.message.toString())
         }
+
         // failed doing proxied http request: return empty response
         return WebResourceResponse(
-            "text/plain",
-            "UTF-8",
-            204,
-            "No Content",
-            HashMap<String?, String?>(),
-            ByteArrayInputStream(
-                byteArrayOf()
-            )
+            "text/plain", "UTF-8", 204, "No Content",
+            emptyMap<String, String>(), ByteArrayInputStream(byteArrayOf())
         )
     }
 }

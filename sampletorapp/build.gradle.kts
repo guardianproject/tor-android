@@ -21,6 +21,10 @@ configure<ApplicationExtension> {
         minSdk = 24
         targetSdk = 37
     }
+
+    buildFeatures {
+        viewBinding = true
+    }
 }
 
 dependencies {

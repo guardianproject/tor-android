@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">SampleTorApp</string>
+    <string name="app_name">Tor Android Sample</string>
+    <string name="tor_service_disconnected">TorService disconnected</string>
+    <string name="ctrlport_connected">Connected to Tor\'s Control Port</string>
 </resources>
