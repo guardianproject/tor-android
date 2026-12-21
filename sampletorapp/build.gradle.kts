@@ -19,7 +19,7 @@ configure<ApplicationExtension> {
     defaultConfig {
         applicationId = namespace
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 38
     }
 
     buildFeatures {

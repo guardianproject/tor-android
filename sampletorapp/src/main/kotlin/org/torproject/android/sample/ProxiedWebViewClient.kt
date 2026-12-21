@@ -28,33 +28,29 @@ import java.net.InetSocketAddress
 import java.net.Proxy
 import java.net.URL
 
-const val SOCKS_PROXY_PORT = 9050
+fun interface RequestCounterListener {
+    fun countChanged(requestCount: Int)
+}
 
-class GenericWebViewClient(
+class ProxiedWebViewClient(
     private var requestCounter: Int = 0,
     private val requestCounterListener: RequestCounterListener
 ) : WebViewClient() {
 
-    fun interface RequestCounterListener {
-        fun countChanged(requestCount: Int)
-    }
-
     override fun shouldInterceptRequest(
         v: WebView, request: WebResourceRequest
     ): WebResourceResponse {
-
         requestCounterListener.countChanged(requestCounter++)
-        val urlString = request.url.toString().substringBefore("#").trim()
-
+        val urlString = request.url.toString().substringBefore("#")
         try {
-            val proxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress("localhost", SOCKS_PROXY_PORT))
+            val proxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress("localhost", 9050))
             val connection = URL(urlString).openConnection(proxy) as HttpURLConnection
             connection.requestMethod = request.method
             request.requestHeaders.forEach { (k, v) -> connection.setRequestProperty(k, v) }
 
             val mimeType =
                 if (connection.contentType.isNullOrEmpty()) "text/plain"
-                else connection.contentType.substringBefore(";").trim()
+                else connection.contentType.substringBefore(";")
 
             return WebResourceResponse(
                 mimeType,
@@ -66,7 +62,7 @@ class GenericWebViewClient(
             )
 
         } catch (e: IOException) {
-            Log.e(TAG, e.message.toString())
+            Log.e(TAG, "$e")
         }
 
         // failed doing proxied http request: return empty response

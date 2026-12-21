@@ -31,8 +31,6 @@ import org.torproject.android.sample.databinding.ActivityMainBinding
 import org.torproject.jni.TorService
 
 const val TAG = "SampleTorApp"
-const val TOR_PROJECT_CONNECTION_CHECK_URL = "https://check.torproject.org/"
-
 class MainActivity : Activity() {
     private lateinit var binding: ActivityMainBinding
 
@@ -41,7 +39,7 @@ class MainActivity : Activity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.webview.webViewClient = GenericWebViewClient { count ->
+        binding.webview.webViewClient = ProxiedWebViewClient { count ->
             runOnUiThread { binding.tvCounter.text = count.toString() }
         }
 
@@ -49,7 +47,7 @@ class MainActivity : Activity() {
             override fun onReceive(context: Context, intent: Intent) {
                 val status = intent.getStringExtra(TorService.EXTRA_STATUS)
                 Toast.makeText(context, status, Toast.LENGTH_SHORT).show()
-                binding.webview.loadUrl(TOR_PROJECT_CONNECTION_CHECK_URL)
+                binding.webview.loadUrl("https://check.torproject.org/")
             }
         }
 
@@ -70,7 +68,6 @@ class MainActivity : Activity() {
                         Log.e(TAG, e.toString())
                     }
                 }
-
                 Toast.makeText(torService, R.string.ctrlport_connected, Toast.LENGTH_LONG).show()
             }
 
