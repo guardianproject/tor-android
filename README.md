@@ -11,7 +11,7 @@ It includes:
 
 You can also directly use the included `libtor.so` binary to easily embed `tor` into your application.
 
-Currently, Tor Android is built these versions of `tor`, `libevent`, `openssl`, `zlib` and `zstd`:
+Currently, Tor Android is built with these versions of `tor`, `libevent`, `openssl`, `zlib` and `zstd`:
 
 | Component |                                                                           Version |
 |:----------|----------------------------------------------------------------------------------:|
