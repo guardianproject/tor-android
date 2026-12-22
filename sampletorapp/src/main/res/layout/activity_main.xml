@@ -16,7 +16,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="10dp"
+            android:layout_marginHorizontal="12dp"
             android:text="Request Count:"
             android:textStyle="bold"
             tools:ignore="HardcodedText" />
@@ -26,6 +26,15 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnDuckDuckGoOnion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:enabled="false"
+            android:text="Load DuckDuckGo .onion"
+            tools:ignore="HardcodedText" />
     </LinearLayout>
 
     <WebView

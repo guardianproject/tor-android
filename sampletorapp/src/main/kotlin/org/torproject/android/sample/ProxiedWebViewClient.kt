@@ -52,13 +52,22 @@ class ProxiedWebViewClient(
                 if (connection.contentType.isNullOrEmpty()) "text/plain"
                 else connection.contentType.substringBefore(";")
 
+            // Use getInputStream for success (2xx), getErrorStream for errors (4xx, 5xx)
+            val inputStream = if (connection.responseCode in 200..299) {
+                connection.getInputStream()
+            } else {
+                Log.wtf(TAG, connection.responseCode.toString())
+                connection.errorStream ?: ByteArrayInputStream(byteArrayOf())
+            }
+
+
             return WebResourceResponse(
                 mimeType,
                 connection.contentEncoding,
                 connection.responseCode,
                 connection.responseMessage,
                 request.requestHeaders,
-                BufferedInputStream(connection.getInputStream())
+                BufferedInputStream(inputStream)
             )
 
         } catch (e: IOException) {

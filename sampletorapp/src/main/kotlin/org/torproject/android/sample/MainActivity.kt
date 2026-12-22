@@ -31,6 +31,7 @@ import org.torproject.android.sample.databinding.ActivityMainBinding
 import org.torproject.jni.TorService
 
 const val TAG = "SampleTorApp"
+
 class MainActivity : Activity() {
     private lateinit var binding: ActivityMainBinding
 
@@ -48,6 +49,10 @@ class MainActivity : Activity() {
                 val status = intent.getStringExtra(TorService.EXTRA_STATUS)
                 Toast.makeText(context, status, Toast.LENGTH_SHORT).show()
                 binding.webview.loadUrl("https://check.torproject.org/")
+                binding.btnDuckDuckGoOnion.apply {
+                    isEnabled = true
+                    setOnClickListener { binding.webview.loadUrl("https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/") }
+                }
             }
         }
 
